@@ -1,12 +1,12 @@
-# jvm相关
+# 1. jvm相关
 
-## 1. [FinallyNotExecute](https://github.com/bocai3030/java-basic/blob/master/src/test/java/com/bocai/jb/jvm/TestJvm.java)
+## 1.1. [FinallyNotExecute](https://github.com/bocai3030/java-basic/blob/master/src/test/java/com/bocai/jb/jvm/TestJvm.java)
 
 什么时候finally中的代码不会执行？在jvm退出后。
 
-# 并发
+# 2. 并发
 
-## 1. [synchronized CAS ReentrantLock性能对比](https://github.com/bocai3030/java-basic/blob/master/src/test/java/com/bocai/jb/concurrent/TestCas.java)
+## 2.1. [synchronized CAS ReentrantLock性能对比](https://github.com/bocai3030/java-basic/blob/master/src/test/java/com/bocai/jb/concurrent/TestCas.java)
 
 本机测试结果如下：
 
@@ -24,7 +24,7 @@
 
 说明性能比较结果是：ReentrantLock > AtomicInteger > synchronized
 
-## 2. [LockSupport.park/unpark使用示例](https://github.com/bocai3030/java-basic/blob/master/src/test/java/com/bocai/jb/concurrent/TestLock.java)
+## 2.2. [LockSupport.park/unpark使用示例](https://github.com/bocai3030/java-basic/blob/master/src/test/java/com/bocai/jb/concurrent/TestLock.java)
 
 LockSupport的park和unpark方法的调用要成对调用。同时注意其文档说明：
 
@@ -33,3 +33,17 @@ LockSupport的park和unpark方法的调用要成对调用。同时注意其文�
 >park method will block current thread, returning when a balancing <tt>unpark</tt> occurs, or a balancing <tt>unpark</tt> has already occurred, or the thread is interrupted, or, if not absolute and time is not zero, the given time nanoseconds have elapsed, or if absolute, the given deadline in milliseconds since Epoch has passed, or spuriously (i.e., returning for no "reason")
 
 unsafe.park底层的实现因操作系统而异，在linux上是调用的pthread_cond_wait函数。
+
+# 3. [Five Singletons](https://github.com/bocai3030/java-basic/blob/master/src/test/java/com/bocai/jb/singleton/TestSingleton.java)
+
+> I'm EagerInitializedSingleton, I'll create the instance even you may not use it.
+
+> I'm LazyInitializedSingleton, compared to EagerInitializedSingleton, I'll create the instance when you use it the first time.
+> However I'm not designed for situation with multiple threads.
+
+> I'm ThreadSafeSingleton, compared to EagerInitializedSingleton, I can handle situation with multiple threads.
+> I would like you to call me by getInstanceUsingDoubleLocking other than getInstance, which provides a better performance.
+
+> I'm BillPughSingleton, compared to ThreadSafeSingleton, I cleverly dealt with the issue of synchronized or double checked locking
+
+> I'm EnumSingleton. My flexibility is not enough, but I can prevent the damage of singleton from reflection.
